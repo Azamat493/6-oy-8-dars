@@ -7,24 +7,27 @@ const AddTodo = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
     const value = e.target[0].value.trim();
     if (!value) return;
 
-    const newTodo = {
-      id: Date.now(),
-      title: value,
-      checked: false,
-    };
-
+    const newTodo = { id: Date.now(), title: value, checked: false };
     dispatch(addTodo(newTodo));
     e.target.reset();
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <input className="border" type="text" placeholder="Todo kiriting" />
-      <button type="submit">Qo'shish</button>
+    <form onSubmit={handleSubmit} className="flex mb-4">
+      <input
+        type="text"
+        placeholder="Todo kiriting"
+        className="flex-1 border border-gray-300 rounded-l px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+      />
+      <button
+        type="submit"
+        className="bg-blue-500 text-white px-4 py-2 rounded-r hover:bg-blue-600 transition-colors"
+      >
+        Qo'shish
+      </button>
     </form>
   );
 };

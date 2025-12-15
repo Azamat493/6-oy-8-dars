@@ -4,54 +4,57 @@ import { deleteTodo, editTodo, toggleTodo } from "../store/todoSlice";
 
 const TodoItem = ({ todo }) => {
   const dispatch = useDispatch();
-
   const [isEdit, setIsEdit] = useState(false);
   const [value, setValue] = useState(todo.title);
 
   const handleSave = () => {
     if (!value.trim()) return;
-
-    dispatch(
-      editTodo({
-        id: todo.id,
-        title: value,
-      })
-    );
-
+    dispatch(editTodo({ id: todo.id, title: value }));
     setIsEdit(false);
   };
 
   return (
-    <div className="flex gap-4 items-center">
-      <input
-        type="checkbox"
-        checked={todo.checked}
-        onChange={() => dispatch(toggleTodo(todo.id))}
-      />
-
-      {!isEdit ? (
-        <p
-          style={{ width: "300px" }}
-          className={todo.checked ? "line-through" : ""}
-        >
-          {todo.title}
-        </p>
-      ) : (
+    <div className="flex items-center justify-between bg-gray-50 p-3 mb-2 rounded shadow-sm hover:bg-gray-100 transition-colors">
+      <div className="flex items-center gap-3">
         <input
-          className="border w-[300px]"
-          type="text"
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
+          type="checkbox"
+          checked={todo.checked}
+          onChange={() => dispatch(toggleTodo(todo.id))}
         />
-      )}
-
-      <button onClick={() => dispatch(deleteTodo(todo.id))}>delete</button>
-
-      {!isEdit ? (
-        <button onClick={() => setIsEdit(true)}>edit</button>
-      ) : (
-        <button onClick={handleSave}>save</button>
-      )}
+        {!isEdit ? (
+          <p className={todo.checked ? "line-through" : ""}>{todo.title}</p>
+        ) : (
+          <input
+            type="text"
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+            className="border px-2 py-1 rounded"
+          />
+        )}
+      </div>
+      <div className="flex gap-2">
+        {!isEdit ? (
+          <button
+            onClick={() => setIsEdit(true)}
+            className="text-sm text-yellow-600 hover:underline"
+          >
+            Edit
+          </button>
+        ) : (
+          <button
+            onClick={handleSave}
+            className="text-sm text-green-600 hover:underline"
+          >
+            Save
+          </button>
+        )}
+        <button
+          onClick={() => dispatch(deleteTodo(todo.id))}
+          className="text-sm text-red-600 hover:underline"
+        >
+          Delete
+        </button>
+      </div>
     </div>
   );
 };
